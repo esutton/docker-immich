@@ -1,5 +1,5 @@
 # Sensitive files
-.env
+secrets.env
 
 # Data directories
 database/
@@ -17,3 +17,4 @@ model-cache/
 *.bak
 *~
 
+#recycle/

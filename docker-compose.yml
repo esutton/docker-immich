@@ -9,6 +9,7 @@ services:
       - ${UPLOAD_LOCATION}:/usr/src/app/upload
     env_file:
       - .env
+      - secrets.env
     environment:
       - DB_HOSTNAME=localhost
       - DB_PORT=5432
@@ -30,6 +31,7 @@ services:
       - model-cache:/cache
     env_file:
       - .env
+      - secrets.env
     restart: always
 
   redis:
@@ -42,6 +44,9 @@ services:
     container_name: immich_postgres
     image: tensorchord/pgvecto-rs:pg14-v0.2.0
     network_mode: host
+    env_file:
+      - .env
+      - secrets.env
     environment:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_USER: ${DB_USERNAME}
