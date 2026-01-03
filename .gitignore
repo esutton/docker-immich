@@ -1,0 +1,19 @@
+# Sensitive files
+.env
+
+# Data directories
+database/
+upload/
+model-cache/
+
+# System files
+.DS_Store
+#recycle/
+
+# Logs
+*.log
+
+# Backup files
+*.bak
+*~
+
