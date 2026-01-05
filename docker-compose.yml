@@ -12,7 +12,7 @@ services:
       - secrets.env
     environment:
       - DB_HOSTNAME=localhost
-      - DB_PORT=5432
+      - DB_PORT=5433
       - DB_USERNAME=${DB_USERNAME}
       - DB_PASSWORD=${DB_PASSWORD}
       - DB_DATABASE_NAME=${DB_DATABASE_NAME}
@@ -27,6 +27,7 @@ services:
   immich-machine-learning:
     container_name: immich_machine_learning
     image: ghcr.io/immich-app/immich-machine-learning:release
+    network_mode: host
     volumes:
       - model-cache:/cache
     env_file:
@@ -53,7 +54,7 @@ services:
       POSTGRES_DB: ${DB_DATABASE_NAME}
     volumes:
       - ${DB_DATA_LOCATION}:/var/lib/postgresql/data
-    command: ["postgres", "-c", "shared_preload_libraries=vectors.so", "-c", 'search_path="$$user", public, vectors']
+    command: ["postgres", "-c", "shared_preload_libraries=vectors.so", "-c", 'search_path="$$user", public, vectors', "-p", "5433"]
     restart: always
 
 volumes:
